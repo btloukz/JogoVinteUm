@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import { verso, listaCartas } from './Deck';
+import Carta from './Carta.jsx'
+
+export default function App(props) { 
+    let [tentativasRestantes, setTentativasRestantes] = useState(props.tentativas)
+    let [pontuacacao, setPontuacao] = useState(0)
+    let [status, setStatus] = useState(false)
+    
+    function trataClickCarta(carta){
+        let pontuacacaoFinal = pontuacacao + carta.valor        
+        let tentativasFinais = tentativasRestantes - 1
+
+        if(pontuacacaoFinal > 21){
+            setStatus('Você Perdeu!')
+        }else if(pontuacacaoFinal == 21){
+            setStatus('Parabéns você ganhou')   
+        }else if(tentativasFinais == 0){
+            setStatus( `Você terminou com ${pontuacacaoFinal} pontos!`)
+        }
+
+        return (setPontuacao(pontuacacaoFinal), setTentativasRestantes(tentativasFinais))
+
+   }
+
+   return <>
+    Jogo do 21, para você ganhar você deve fazer 21 pontos! <br /><br />
+    Pontos: {pontuacacao} <br /> <br />
+    Tentativas: {tentativasRestantes} <br /> <br />
+    
+
+    {listaCartas.map((carta) => <Carta key={carta.id} carta={carta} verso={verso} trataClickCarta={trataClickCarta} status={status}>  </Carta>)} <br /> <br />
+    {status} <br /> <br />
+    </>
+}
